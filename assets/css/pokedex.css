@@ -1,0 +1,141 @@
+/* ====================== Grid de Pokémon ====================== */
+.pokemons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* garante espaço para cards maiores */
+    gap: 1.5rem; /* aumenta o espaçamento */
+    list-style: none;
+    width: 100%;
+    max-width: 1200px; /* limite centralizado */
+    margin: 0 auto; /* centraliza no container */
+    justify-items: center;
+}
+
+/* ====================== Card do Pokémon ====================== */
+.pokemon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-radius: var(--radius);
+    color: var(--text-light);
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    opacity: 0;
+    transform: translateY(10px);
+
+    /* Gradiente suave por padrão */
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+    border: 1px solid rgba(255,255,255,0.1);
+
+    min-height: 250px;
+    width: 240px;      /* largura fixa maior */
+    max-width: 240px;  /* garante que não estique além */
+}
+
+/* Mostra card carregado com animação */
+.pokemon.loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Número e nome */
+.pokemon .number {
+    color: rgba(255,255,255,0.4);
+    text-align: right;
+    font-size: 0.625rem;
+}
+
+.pokemon .name {
+    text-transform: capitalize;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    text-align: center;
+}
+
+/* ====================== Detalhes do card ====================== */
+.pokemon .detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Tipos */
+.pokemon .detail .types {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+}
+
+.pokemon .detail .types .type {
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius);
+    font-size: 0.625rem;
+    text-align: center;
+    text-transform: capitalize;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    filter: brightness(1.1);
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.pokemon .detail .types .type:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+/* Imagem do Pokémon */
+.pokemon .detail img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin-top: 0.5rem;
+    image-rendering: pixelated;
+}
+
+/* Hover do card */
+.pokemon:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    cursor: pointer;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 100%);
+}
+
+/* ====================== Tipos de Pokémon (cores base) ====================== */
+.normal { background-color: #a6a877; }
+.grass { background-color: #77c850; }
+.fire { background-color: #ee7f30; }
+.water { background-color: #678fee; }
+.electric { background-color: #f7cf2e; color: #000; }
+.ice { background-color: #98d5d7; color: #000; }
+.ground { background-color: #dfbf69; color: #000; }
+.flying { background-color: #a98ff0; }
+.poison { background-color: #a040a0; }
+.fighting { background-color: #bf3029; }
+.psychic { background-color: #f65687; }
+.dark { background-color: #725847; }
+.rock { background-color: #b8a137; color: #000; }
+.bug { background-color: #a8b720; color: #000; }
+.ghost { background-color: #6e5896; }
+.steel { background-color: #b9b7cf; color: #000; }
+.dragon { background-color: #6f38f6; }
+.fairy { background-color: #f9aec7; color: #000; }
+
+/* ====================== Responsividade ====================== */
+@media (max-width: 480px) {
+    .pokemons {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .pokemon {
+        min-height: 220px;
+        width: 200px;
+        max-width: 200px;
+        padding: 0.75rem;
+    }
+
+    .pokemon .detail img {
+        width: 90px;
+        height: 90px;
+    }
+}

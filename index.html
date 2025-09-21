@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+
+    <!-- Fonte Roboto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/pokedex.css">
+</head>
+
+<body>
+    <main class="content">
+        <h1>Pokédex</h1>
+
+        <!-- Filtro por tipo -->
+        <div class="filter">
+            <label for="typeFilter">Filtrar por tipo:</label>
+            <select id="typeFilter">
+                <option value="all">Todos</option>
+                <option value="normal">Normal</option>
+                <option value="grass">Grass</option>
+                <option value="fire">Fire</option>
+                <option value="water">Water</option>
+                <option value="electric">Electric</option>
+                <option value="ice">Ice</option>
+                <option value="ground">Ground</option>
+                <option value="flying">Flying</option>
+                <option value="poison">Poison</option>
+                <option value="fighting">Fighting</option>
+                <option value="psychic">Psychic</option>
+                <option value="dark">Dark</option>
+                <option value="rock">Rock</option>
+                <option value="bug">Bug</option>
+                <option value="ghost">Ghost</option>
+                <option value="steel">Steel</option>
+                <option value="dragon">Dragon</option>
+                <option value="fairy">Fairy</option>
+            </select>
+        </div>
+
+        <!-- Lista de Pokémon -->
+        <ol id="pokemonList" class="pokemons"></ol>
+
+        <!-- Mensagem de carregamento -->
+        <div id="loadingMessage" style="display:none;">Carregando...</div>
+
+        <!-- Modal -->
+        <div id="pokemonModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="modalBody"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JS -->
+    <script src="assets/js/pokemon-model.js"></script>
+    <script src="assets/js/poke-api.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
